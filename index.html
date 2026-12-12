@@ -39,7 +39,7 @@ header.solid{background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bott
 .nav ul a{text-decoration:none;font-weight:600;font-size:15px}
 .nav ul a:hover{color:var(--acc)}
 .menu{display:none;background:none;border:0;color:var(--ink);width:44px;height:44px;font-size:26px;cursor:pointer}
-@media(max-width:900px){
+@media(max-width:1080px){
  .menu{display:block}
  .nav ul{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:#0a0a0a;border-bottom:1px solid var(--line);display:none}
  .nav ul.open{display:flex}
@@ -76,7 +76,7 @@ header.solid{background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bott
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,80px);align-items:center}
 .about .pic{position:relative}
 .about .pic img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.about .pic .tag{position:absolute;left:-1px;bottom:24px;display:flex;flex-direction:column;align-items:flex-start;max-width:calc(100% - 16px)}
+.about .pic .tag{position:absolute;left:0;bottom:24px;display:flex;flex-direction:column;align-items:stretch;max-width:calc(100% - 16px)}
 .about .pic .tag b{font:400 clamp(22px,2.6vw,30px)/1.1 Anton,sans-serif;text-transform:uppercase;background:var(--bg);color:var(--ink);padding:10px 18px 8px}
 .about .pic .tag span{background:var(--acc);color:var(--accink);font-weight:700;padding:10px 18px}
 .about h2{margin-bottom:24px}
@@ -188,10 +188,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
 @media(max-width:420px){.testi{gap:10px}.testi figcaption{padding:10px 12px 14px}.testi figcaption b{font-size:14px}.testi figcaption span{font-size:13px}}
 @media(max-width:700px){.ig{flex-direction:column!important;align-items:stretch}.ig>div:last-child{flex-direction:column}}
 
-.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
-.vids div{background:#fff;border:2px solid var(--acc);overflow:hidden;display:flex;justify-content:center}
-.vids iframe{display:block;width:100%;max-width:480px;height:720px;border:0}
-@media(max-width:700px){.vids{grid-template-columns:1fr}.vids iframe{height:620px}}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px;align-items:start}
+.vids div{position:relative;overflow:hidden;background:#000;width:100%;max-width:480px;justify-self:center;aspect-ratio:var(--r)}
+.vids iframe{position:absolute;left:-1px;top:-55px;width:calc(100% + 2px);height:calc(100% + 420px);border:0}
+@media(max-width:700px){.vids{grid-template-columns:1fr}}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
@@ -208,6 +208,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
    <li><a href="#about">About</a></li>
    <li><a href="#services">Services</a></li>
    <li><a href="#achievements">Achievements</a></li>
+   <li><a href="#clients">Testimonials</a></li>
    <li><a href="#certifications">Certifications</a></li>
    <li><a href="#gallery">Gallery</a></li>
    <li><a href="#contact">Contact</a></li>
@@ -288,8 +289,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
    <p>Paradigm members I coach, celebrating their wins at the MDW Monthly Challenge 2026.</p>
   </div>
   <div class="vids">
-   <div><iframe src="https://www.instagram.com/p/DS88TVzE1Iv/embed/" title="Client testimonial video on Instagram" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; fullscreen"></iframe></div>
-   <div><iframe src="https://www.instagram.com/p/Df9daJdk5-W/embed/" title="Client testimonial video on Instagram" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; fullscreen"></iframe></div>
+   <div style="--r:1/1"><iframe src="https://www.instagram.com/p/DS88TVzE1Iv/embed/" title="Client testimonial video on Instagram" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; fullscreen"></iframe></div>
+   <div style="--r:3/4"><iframe src="https://www.instagram.com/p/Df9daJdk5-W/embed/" title="Client testimonial video on Instagram" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; autoplay; fullscreen"></iframe></div>
   </div>
   <div class="testi" id="testi"></div>
  </div>
