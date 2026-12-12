@@ -193,7 +193,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
 </header>
 
 <section class="hero" id="home">
- <img src="img/hero.jpg" alt="Habil lifting a barbell at a competition venue">
+ <img src="hero.jpg" alt="Habil lifting a barbell at a competition venue">
  <div class="wrap">
   <div class="kicker">Personal Trainer · Paradigm Fitness</div>
   <h1>Train <em>hard.</em> Move better.</h1>
@@ -219,7 +219,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
 <section id="about">
  <div class="wrap about">
   <div class="pic rv">
-   <img src="img/coach.jpg" alt="Habil on the gym floor at Paradigm Fitness" loading="lazy">
+   <img src="coach.jpg" alt="Habil on the gym floor at Paradigm Fitness" loading="lazy">
    <div class="tag">Coach @ Paradigm Fitness</div>
   </div>
   <div class="rv">
@@ -288,7 +288,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
 </section>
 
 <section class="cta-band" id="contact">
- <img src="img/team.jpg" alt="" loading="lazy">
+ <img src="team.jpg" alt="" loading="lazy">
  <div class="wrap">
   <div class="kicker">Get started</div>
   <h2>Ready to <em>train?</em></h2>
@@ -328,7 +328,7 @@ const svc=[
  ['hyroxrope','Conditioning & HYROX Prep','Metabolic conditioning and preparation for fitness racing.'],
  ['pose','Mobility & Rehab','Mobility, flexibility and post-injury recovery, safe for all ages.']
 ];
-document.getElementById('svc').innerHTML=svc.map(s=>`<article class="rv"><img src="img/${s[0]}.jpg" alt="" loading="lazy"><div class="txt"><h3>${s[1]}</h3><p>${s[2]}</p></div></article>`).join('');
+document.getElementById('svc').innerHTML=svc.map(s=>`<article class="rv"><img src="${s[0]}.jpg" alt="" loading="lazy"><div class="txt"><h3>${s[1]}</h3><p>${s[2]}</p></div></article>`).join('');
 
 const ach=[
  ['best','big','Rank 1','Best Male Metabolic Conditioning','MDW Fitness Test 2025'],
@@ -337,7 +337,7 @@ const ach=[
  ['hyrox','','Finisher','HYROX Jakarta','Finish time 1:18'],
  ['kbfriends','','Team','Kettlebell Competition','With the Paradigm team']
 ];
-document.getElementById('ach').innerHTML=ach.map(a=>`<figure class="rv ${a[1]}"><img src="img/${a[0]}.jpg" alt="${a[3]}" loading="lazy"><figcaption><b>${a[2]}</b><h3>${a[3]}</h3><span>${a[4]}</span></figcaption></figure>`).join('');
+document.getElementById('ach').innerHTML=ach.map(a=>`<figure class="rv ${a[1]}"><img src="${a[0]}.jpg" alt="${a[3]}" loading="lazy"><figcaption><b>${a[2]}</b><h3>${a[3]}</h3><span>${a[4]}</span></figcaption></figure>`).join('');
 
 const row=[
  ['2024','SEA Rowing Championship, Hai Phong','M4-, M8+, M2X','2 Gold · 1 Bronze'],
@@ -357,8 +357,8 @@ const certs=[
  ['c-mscs','IFE · Jul 2026','Foundation of MSCS Coach','Jakarta, July 11–12, 2026'],
  ['c-aging','IFE · Jul 2026','Active Aging Specialist','Jakarta, July 17, 2026']
 ];
-document.getElementById('certs').innerHTML=certs.map(c=>`<article class="cert rv"><img src="img/${c[0]}.jpg" alt="${c[2]} certificate" loading="lazy"><div><small>${c[1]}</small><h3>${c[2]}</h3><p>${c[3]}</p></div></article>`).join('')+
- `<article class="cert rv"><img src="img/c-mace.jpg" alt="IMA Steel Mace Coach certificate" loading="lazy"><div><small>IMA · Oct 2026</small><h3>Steel Mace Coach Level 1 &amp; 2</h3><p>Jakarta, October 24–25, 2026</p></div></article>`;
+document.getElementById('certs').innerHTML=certs.map(c=>`<article class="cert rv"><img src="${c[0]}.jpg" alt="${c[2]} certificate" loading="lazy"><div><small>${c[1]}</small><h3>${c[2]}</h3><p>${c[3]}</p></div></article>`).join('')+
+ `<article class="cert rv"><img src="c-mace.jpg" alt="IMA Steel Mace Coach certificate" loading="lazy"><div><small>IMA · Oct 2026</small><h3>Steel Mace Coach Level 1 &amp; 2</h3><p>Jakarta, October 24–25, 2026</p></div></article>`;
 
 const gal=[
  ['class','A class I coach'],['kbclass','Kettlebell session'],['client','With a client at Paradigm'],['top','Paradigm Fitness'],
@@ -366,7 +366,7 @@ const gal=[
  ['run1','Race day'],['run4','Race day'],['run5','Community run'],['run6','Finisher'],['team2','Paradigm coaching team'],['jkt','Jakarta, are you ready?']
 ];
 const g=document.getElementById('gal');
-g.innerHTML=gal.map(x=>`<figure><img src="img/${x[0]}.jpg" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('');
+g.innerHTML=gal.map(x=>`<figure><img src="${x[0]}.jpg" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('');
 const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'})};
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
