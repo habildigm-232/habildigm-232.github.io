@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habil Yasin — Personal Trainer</title>
+<meta name="claude:search" content="A dark, bold portfolio website for a gym personal trainer, with a large hero photo, competition achievements, certifications, a photo gallery and contact cards for booking sessions. Similar to a coach profile or landing page of a fitness club.">
+<meta name="description" content="Muhammad Habil Yasin — personal trainer, functional bodybuilding coach and former national rowing athlete. Coach at Paradigm Fitness.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--bg2:#141414;--ink:#f4f4f2;--mute:#a3a3a0;--line:#2a2a2a;--acc:#c6ff00;--accink:#0a0a0a;--w:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;text-transform:uppercase}
+h2{font-size:clamp(38px,6vw,72px)}
+h3{font-size:24px;letter-spacing:.01em}
+p{margin:0 0 1em}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(64px,10vw,120px) 0}
+.kicker{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--acc);background:var(--acc);color:var(--accink);transition:.2s}
+.btn:hover{background:transparent;color:var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+header.solid{background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:Anton,sans-serif;font-size:26px;white-space:nowrap;text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--acc)}
+.nav ul{display:flex;gap:clamp(16px,2vw,28px);list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-weight:600;font-size:15px}
+.nav ul a:hover{color:var(--acc)}
+.menu{display:none;background:none;border:0;color:var(--ink);width:44px;height:44px;font-size:26px;cursor:pointer}
+@media(max-width:900px){
+ .menu{display:block}
+ .nav ul{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:#0a0a0a;border-bottom:1px solid var(--line);display:none}
+ .nav ul.open{display:flex}
+ .nav ul a{display:block;padding:16px clamp(16px,4vw,40px);border-top:1px solid var(--line)}
+ .nav .btn{display:none}
+}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,980px);display:flex;align-items:flex-end;padding:110px 0 clamp(48px,8vw,96px);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+@media(max-width:700px){.hero>img{object-position:30% 50%}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.55) 45%,rgba(10,10,10,.1) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 35%)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero h1{font-size:clamp(52px,min(11vw,13vh),140px);max-width:9ch}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{font-size:clamp(17px,2vw,21px);max-width:540px;color:#dcdcd8;margin:22px 0 30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
+
+/* ticker */
+.ticker{background:var(--acc);color:var(--accink);overflow:hidden;white-space:nowrap;padding:14px 0}
+.ticker div{display:inline-block;font-family:Anton,sans-serif;font-size:22px;text-transform:uppercase;animation:tick 40s linear infinite}
+.ticker span{margin:0 22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:34px 20px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-family:Anton,sans-serif;font-size:clamp(44px,6vw,72px);font-weight:400;line-height:1;color:var(--acc)}
+.stats span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,80px);align-items:center}
+.about .pic{position:relative}
+.about .pic img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.about .pic .tag{position:absolute;left:-1px;bottom:24px;background:var(--acc);color:var(--accink);font-weight:700;padding:10px 18px}
+.about h2{margin-bottom:24px}
+.about p{color:#cfcfcb}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:28px}
+.facts div{background:var(--bg2);padding:18px 20px}
+.facts small{display:block;color:var(--mute);font-size:14px}
+.facts strong{font-size:17px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+
+/* services */
+.dark2{background:var(--bg2)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.head p{max-width:460px;color:var(--mute);margin:0}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc article{position:relative;aspect-ratio:3/4;overflow:hidden;background:#000}
+.svc img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:transform .5s,opacity .5s}
+.svc article:hover img{transform:scale(1.06);opacity:.5}
+.svc .txt{position:absolute;inset:auto 0 0;padding:22px;background:linear-gradient(0deg,rgba(0,0,0,.92),transparent)}
+.svc .txt p{font-size:15px;color:#d6d6d2;margin:8px 0 0}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.svc{grid-template-columns:1fr}.svc article{aspect-ratio:4/3}}
+
+/* achievements */
+.ach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ach figure{margin:0;position:relative;overflow:hidden;background:#000}
+.ach figure.big{grid-row:span 2}
+.ach img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.ach figure.big img{aspect-ratio:auto;position:absolute;inset:0}
+.ach figcaption{position:absolute;inset:auto 0 0;padding:20px;background:linear-gradient(0deg,rgba(0,0,0,.95) 20%,transparent)}
+.ach figcaption b{display:inline-block;background:var(--acc);color:var(--accink);font-size:13px;padding:3px 10px;margin-bottom:8px}
+.ach figcaption h3{font-size:clamp(20px,2.2vw,28px)}
+.ach figcaption span{display:block;color:#cfcfcb;font-size:15px;margin-top:4px}
+@media(max-width:860px){.ach{grid-template-columns:repeat(2,minmax(0,1fr))}.ach figure.big{grid-column:span 2;grid-row:auto}.ach figure.big img{position:static;aspect-ratio:4/3}}
+@media(max-width:520px){.ach{grid-template-columns:1fr}.ach figure.big{grid-column:auto}.ach figure.big img{aspect-ratio:4/5}}
+
+/* rowing */
+.row-list{border-top:1px solid var(--line)}
+.row-list li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.row-list ul{list-style:none;margin:0;padding:0}
+.row-list .yr{font-family:Anton,sans-serif;font-size:32px;color:var(--mute)}
+.row-list h3{font-size:22px}
+.row-list p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.medal{font-weight:700;white-space:nowrap;padding:6px 14px;border:2px solid var(--acc);color:var(--acc)}
+@media(max-width:640px){.row-list li{grid-template-columns:1fr}.row-list .yr{font-size:24px}.medal{justify-self:start}}
+
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cert{background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .2s}
+.cert:hover{border-color:var(--acc)}
+.cert img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.cert div{padding:20px}
+.cert small{color:var(--acc);font-weight:700;font-size:14px}
+.cert h3{font-size:21px;margin-top:6px}
+.cert p{color:var(--mute);font-size:15px;margin:6px 0 0}
+
+/* gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 clamp(240px,28vw,340px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.gal figcaption{color:var(--mute);font-size:14px;margin-top:10px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border:2px solid var(--ink);background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.arrows button:hover{border-color:var(--acc);color:var(--acc)}
+
+/* cta */
+.cta-band{position:relative;overflow:hidden;padding:clamp(80px,12vw,150px) 0}
+.cta-band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.cta-band::after{content:"";position:absolute;inset:0;background:rgba(10,10,10,.78)}
+.cta-band .wrap{position:relative;z-index:1}
+.cta-band h2{font-size:clamp(44px,8vw,104px);max-width:12ch}
+.cta-band h2 em{font-style:normal;color:var(--acc)}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px;align-items:stretch}
+.contact a{display:flex;flex-direction:column;gap:18px;padding:26px;text-decoration:none;background:rgba(18,18,18,.92);border:2px solid #333;transition:border-color .2s,background .2s}
+.contact a:hover,.contact a:focus-visible{border-color:var(--acc);background:rgba(28,28,28,.95)}
+.contact .ic{width:52px;height:52px;flex:none;display:grid;place-items:center;background:var(--acc);color:var(--accink)}
+.contact svg{width:26px;height:26px}
+.contact small{display:block;color:var(--mute);font-size:14px;margin-bottom:2px}
+.contact strong{display:block;font-size:19px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.contact .em{font-size:clamp(14px,1.4vw,17px)}
+.contact .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:700;padding:12px 16px;border:2px solid var(--acc);color:var(--acc)}
+.contact .go i{font-style:normal;font-size:20px;transition:transform .2s}
+.contact a:hover .go i{transform:translateX(4px)}
+.contact a.main{border-color:var(--acc)}
+.contact a.main .go,.contact a:hover .go{background:var(--acc);color:var(--accink)}
+@media(max-width:1150px){.contact{grid-template-columns:repeat(2,minmax(0,1fr))}.contact a:last-child{grid-column:span 2}.contact .em{font-size:17px}}
+@media(max-width:640px){.contact{grid-template-columns:1fr}.contact a:last-child{grid-column:auto}.contact a{padding:20px}.contact .em{font-size:clamp(13px,4.1vw,17px)}}
+
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--acc)}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+@media(min-width:900px){.hero>img{left:38%;width:62%;object-position:center 58%}.hero::after{background:linear-gradient(90deg,var(--bg) 40%,rgba(10,10,10,.5) 52%,rgba(10,10,10,0) 68%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}}
+</style>
+</head>
+<body>
+
+<header id="top">
+ <div class="wrap nav">
+  <a class="logo" href="#home">HABILDIGM<span>232</span></a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  <ul id="links">
+   <li><a href="#about">About</a></li>
+   <li><a href="#services">Services</a></li>
+   <li><a href="#achievements">Achievements</a></li>
+   <li><a href="#certifications">Certifications</a></li>
+   <li><a href="#gallery">Gallery</a></li>
+   <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn" href="#contact">Book a Session</a>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <img src="hero.jpg" alt="Habil lifting a barbell at a competition venue">
+ <div class="wrap">
+  <div class="kicker">Personal Trainer · Paradigm Fitness</div>
+  <h1>Train <em>hard.</em> Move better.</h1>
+  <p class="lead">Muhammad Habil Yasin — personal trainer, functional bodybuilding coach and former national rowing athlete. Measurable, safe training programs built around your goals.</p>
+  <div class="cta">
+   <a class="btn" href="https://wa.me/6285767712969" target="_blank" rel="noopener">Consult via WhatsApp</a>
+   <a class="btn ghost" href="#achievements">See Achievements</a>
+  </div>
+ </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<div class="wrap">
+ <div class="stats">
+  <div><b>#1</b><span>Best Male Metabolic Conditioning, MDW 2025</span></div>
+  <div><b>8</b><span>IFE, IMA &amp; HYROX coaching certifications</span></div>
+  <div><b>4</b><span>International rowing gold medals</span></div>
+  <div><b>3.87</b><span>GPA, B.Ed. Sports Coaching, UPI</span></div>
+ </div>
+</div>
+
+<section id="about">
+ <div class="wrap about">
+  <div class="pic rv">
+   <img src="coach.jpg" alt="Habil on the gym floor at Paradigm Fitness" loading="lazy">
+   <div class="tag">Coach @ Paradigm Fitness</div>
+  </div>
+  <div class="rv">
+   <div class="kicker">About me</div>
+   <h2>From rowing athlete to performance coach</h2>
+   <p>I hold a degree in Sports Coaching Education from Universitas Pendidikan Indonesia and come from a background as a professional rowing athlete. Years with the West Java provincial team, all the way to the National Sports Week (PON) and the SEA Rowing Championship, taught me one thing: results come from the right program and the discipline to follow it.</p>
+   <p>Now I bring that experience to the gym floor. I design programs for performance, general fitness and rehabilitation, including adaptations for older adults and pregnancy, with basic nutrition guidance to keep your progress consistent.</p>
+   <div class="facts">
+    <div><small>Specialty</small><strong>Functional Bodybuilding</strong></div>
+    <div><small>Background</small><strong>National Rowing Athlete</strong></div>
+    <div><small>Education</small><strong>B.Ed. Sports Coaching, UPI</strong></div>
+    <div><small>Languages</small><strong>Indonesian, English</strong></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="dark2" id="services">
+ <div class="wrap">
+  <div class="head rv">
+   <div><div class="kicker">Services</div><h2>Training programs</h2></div>
+   <p>Every program starts with an assessment of your goals, injury history and physical condition. Then we build from there.</p>
+  </div>
+  <div class="svc" id="svc"></div>
+ </div>
+</section>
+
+<section id="achievements">
+ <div class="wrap">
+  <div class="head rv">
+   <div><div class="kicker">Competition results</div><h2>Proven on the competition floor</h2></div>
+   <p>I don’t just coach. I compete, so the methods I teach are tested under pressure.</p>
+  </div>
+  <div class="ach" id="ach"></div>
+ </div>
+</section>
+
+<section class="dark2">
+ <div class="wrap">
+  <div class="head rv">
+   <div><div class="kicker">Athletic career</div><h2>Rowing track record</h2></div>
+   <p>Bandung City (KONI) athlete since 2021 and member of the West Java provincial rowing team, 2023–2024.</p>
+  </div>
+  <div class="row-list rv"><ul id="row"></ul></div>
+ </div>
+</section>
+
+<section id="certifications">
+ <div class="wrap">
+  <div class="head rv">
+   <div><div class="kicker">Certifications</div><h2>Always learning</h2></div>
+   <p>Certified by the Institute of Fitness Education (IFE), the International Mace Alliance (IMA) and HYROX.</p>
+  </div>
+  <div class="certs" id="certs"></div>
+ </div>
+</section>
+
+<section class="dark2" id="gallery">
+ <div class="wrap">
+  <div class="head rv">
+   <div><div class="kicker">Gallery</div><h2>In the gym &amp; on the track</h2></div>
+   <div class="arrows"><button id="prev" aria-label="Previous">&larr;</button><button id="next" aria-label="Next">&rarr;</button></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery"></div>
+ </div>
+</section>
+
+<section class="cta-band" id="contact">
+ <img src="team.jpg" alt="" loading="lazy">
+ <div class="wrap">
+  <div class="kicker">Get started</div>
+  <h2>Ready to <em>train?</em></h2>
+  <p style="max-width:560px;color:#dcdcd8;margin-top:20px">Get in touch to book a personal training session, an initial assessment or an online program.</p>
+  <div class="contact">
+   <a class="main" href="https://wa.me/6285767712969?text=Hi%20Coach%20Habil%2C%20I%27d%20like%20to%20ask%20about%20personal%20training%20sessions" target="_blank" rel="noopener">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg></span>
+    <span><small>WhatsApp · fastest reply</small><strong>+62 857-6771-2969</strong></span>
+    <span class="go">Chat now <i>&rarr;</i></span>
+   </a>
+   <a href="https://instagram.com/habildigm232" target="_blank" rel="noopener">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+    <span><small>Instagram</small><strong>@habildigm232</strong></span>
+    <span class="go">Follow &amp; DM <i>&rarr;</i></span>
+   </a>
+   <a href="mailto:muhammadhabil232g.mhy@gmail.com?subject=Personal%20Training">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
+    <span><small>Email</small><strong class="em">muhammadhabil232g.mhy@gmail.com</strong></span>
+    <span class="go">Send an email <i>&rarr;</i></span>
+   </a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <span>© 2026 Muhammad Habil Yasin · Personal Trainer</span>
+  <a href="#home">Back to top ↑</a>
+ </div>
+</footer>
+
+<script>
+{
+const svc=[
+ ['kb','Personal Training 1-on-1','Personalized programs for fat loss, muscle gain or strength.'],
+ ['andlift','Functional Bodybuilding','Aesthetics and function together: hypertrophy built on healthy movement patterns.'],
+ ['hyroxrope','Conditioning & HYROX Prep','Metabolic conditioning and preparation for fitness racing.'],
+ ['pose','Mobility & Rehab','Mobility, flexibility and post-injury recovery, safe for all ages.']
+];
+document.getElementById('svc').innerHTML=svc.map(s=>`<article class="rv"><img src="${s[0]}.jpg" alt="" loading="lazy"><div class="txt"><h3>${s[1]}</h3><p>${s[2]}</p></div></article>`).join('');
+
+const ach=[
+ ['best','big','Rank 1','Best Male Metabolic Conditioning','MDW Fitness Test 2025'],
+ ['kbcomp','','Medal','MDW Asia Open Kettlebell & Mace','Asia Open Championship'],
+ ['andmine','','Medal','MDW Andmine Competition','2026'],
+ ['hyrox','','Finisher','HYROX Jakarta','Finish time 1:18'],
+ ['kbfriends','','Team','Kettlebell Competition','With the Paradigm team']
+];
+document.getElementById('ach').innerHTML=ach.map(a=>`<figure class="rv ${a[1]}"><img src="${a[0]}.jpg" alt="${a[3]}" loading="lazy"><figcaption><b>${a[2]}</b><h3>${a[3]}</h3><span>${a[4]}</span></figcaption></figure>`).join('');
+
+const row=[
+ ['2024','SEA Rowing Championship, Hai Phong','M4-, M8+, M2X','2 Gold · 1 Bronze'],
+ ['2024','PON XXI (National Sports Week) Aceh–North Sumatra','Lightweight Men’s Double (LM2X)','1 Silver'],
+ ['2023','Harbin Asia Pacific Rowing Masters, China','M4X, M8+','2 Gold'],
+ ['2023','National Rowing Championship & PON XXI Qualifier','LM2X, M4X, M8+','3 Silver'],
+ ['2021','West Java Provincial Games (PORPROV)','Bandung City rowing athlete · LM1X, M4X','Athlete']
+];
+document.getElementById('row').innerHTML=row.map(r=>`<li><span class="yr">${r[0]}</span><div><h3>${r[1]}</h3><p>${r[2]}</p></div><span class="medal">${r[3]}</span></li>`).join('');
+
+const certs=[
+ ['c-fbb','IFE · Jun 2025','Certified Functional Bodybuilding Coach','Jakarta, June 21–22, 2025'],
+ ['c-hpc','IFE · May 2025','Certified Human Performance Coach','Jakarta, May 10–11, 2025'],
+ ['c-female','IFE · May 2025','Female Fitness Training Specialist','Jakarta, May 17, 2025'],
+ ['c-hyrox','HYROX · 2026','HYROX365 Foundation Course','HYROX Ready'],
+ ['c-cali','IFE · Jul 2026','Calisthenic Coach Level 1','Jakarta, July 4–5, 2026'],
+ ['c-mscs','IFE · Jul 2026','Foundation of MSCS Coach','Jakarta, July 11–12, 2026'],
+ ['c-aging','IFE · Jul 2026','Active Aging Specialist','Jakarta, July 17, 2026']
+];
+document.getElementById('certs').innerHTML=certs.map(c=>`<article class="cert rv"><img src="${c[0]}.jpg" alt="${c[2]} certificate" loading="lazy"><div><small>${c[1]}</small><h3>${c[2]}</h3><p>${c[3]}</p></div></article>`).join('')+
+ `<article class="cert rv"><img src="c-mace.jpg" alt="IMA Steel Mace Coach certificate" loading="lazy"><div><small>IMA · Oct 2026</small><h3>Steel Mace Coach Level 1 &amp; 2</h3><p>Jakarta, October 24–25, 2026</p></div></article>`;
+
+const gal=[
+ ['class','A class I coach'],['kbclass','Kettlebell session'],['client','With a client at Paradigm'],['top','Paradigm Fitness'],
+ ['andlift','MDW Andmine Competition'],['hyroxsprint','HYROX'],['run2','Running race'],['run3','Running in the rain'],
+ ['run1','Race day'],['run4','Race day'],['run5','Community run'],['run6','Finisher'],['team2','Paradigm coaching team'],['jkt','Jakarta, are you ready?']
+];
+const g=document.getElementById('gal');
+g.innerHTML=gal.map(x=>`<figure><img src="${x[0]}.jpg" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('');
+const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+
+const words=['Functional Bodybuilding','Metabolic Conditioning','Kettlebell','HYROX','Strength','Mobility','Rehab','Fat Loss'];
+document.getElementById('tick').innerHTML=[...words,...words].map(w=>`<span>${w}</span><span>✦</span>`).join('');
+
+const hd=document.getElementById('top');
+const onScroll=()=>hd.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.onclick=()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
