@@ -76,7 +76,9 @@ header.solid{background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bott
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,80px);align-items:center}
 .about .pic{position:relative}
 .about .pic img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.about .pic .tag{position:absolute;left:-1px;bottom:24px;background:var(--acc);color:var(--accink);font-weight:700;padding:10px 18px}
+.about .pic .tag{position:absolute;left:-1px;bottom:24px;display:flex;flex-direction:column;align-items:flex-start;max-width:calc(100% - 16px)}
+.about .pic .tag b{font:400 clamp(22px,2.6vw,30px)/1.1 Anton,sans-serif;text-transform:uppercase;background:var(--bg);color:var(--ink);padding:10px 18px 8px}
+.about .pic .tag span{background:var(--acc);color:var(--accink);font-weight:700;padding:10px 18px}
 .about h2{margin-bottom:24px}
 .about p{color:#cfcfcb}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:28px}
@@ -95,8 +97,8 @@ header.solid{background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bott
 .svc article:hover img{transform:scale(1.06);opacity:.5}
 .svc .txt{position:absolute;inset:auto 0 0;padding:22px;background:linear-gradient(0deg,rgba(0,0,0,.92),transparent)}
 .svc .txt p{font-size:15px;color:#d6d6d2;margin:8px 0 0}
-@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.svc{grid-template-columns:1fr}.svc article{aspect-ratio:4/3}}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.svc article{aspect-ratio:auto;display:flex;flex-direction:column}.svc img{height:auto;aspect-ratio:4/5;opacity:1;object-position:center 25%}.svc article:hover img{opacity:1}.svc .txt{position:static;flex:1;background:var(--bg);padding:18px 18px 22px}}
+@media(max-width:520px){.svc{grid-template-columns:1fr}.svc img{aspect-ratio:1/1}}
 
 /* achievements */
 .ach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -108,8 +110,8 @@ header.solid{background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bott
 .ach figcaption b{display:inline-block;background:var(--acc);color:var(--accink);font-size:13px;padding:3px 10px;margin-bottom:8px}
 .ach figcaption h3{font-size:clamp(20px,2.2vw,28px)}
 .ach figcaption span{display:block;color:#cfcfcb;font-size:15px;margin-top:4px}
-@media(max-width:860px){.ach{grid-template-columns:repeat(2,minmax(0,1fr))}.ach figure.big{grid-column:span 2;grid-row:auto}.ach figure.big img{position:static;aspect-ratio:4/3}}
-@media(max-width:520px){.ach{grid-template-columns:1fr}.ach figure.big{grid-column:auto}.ach figure.big img{aspect-ratio:4/5}}
+@media(max-width:860px){.ach{grid-template-columns:repeat(2,minmax(0,1fr))}.ach figure,.ach figure.big{grid-row:auto;display:flex;flex-direction:column;background:var(--bg2)}.ach figure.big{grid-column:span 2}.ach img,.ach figure.big img{position:static;height:auto;aspect-ratio:4/5;object-position:center 30%}.ach figure.big img{aspect-ratio:4/3;object-position:center 55%}.ach figcaption{position:static;flex:1;background:none;padding:16px 18px 20px}}
+@media(max-width:520px){.ach{grid-template-columns:1fr}.ach figure.big{grid-column:auto}.ach img,.ach figure.big img{aspect-ratio:1/1}}
 
 /* rowing */
 .row-list{border-top:1px solid var(--line)}
@@ -220,7 +222,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
  <div class="wrap about">
   <div class="pic rv">
    <img src="coach.jpg" alt="Habil on the gym floor at Paradigm Fitness" loading="lazy">
-   <div class="tag">Coach @ Paradigm Fitness</div>
+   <div class="tag"><b>Muhammad Habil Yasin</b><span>Coach @ Paradigm Fitness</span></div>
   </div>
   <div class="rv">
    <div class="kicker">About me</div>
@@ -323,7 +325,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
 <script>
 {
 const svc=[
- ['kb','Personal Training 1-on-1','Personalized programs for fat loss, muscle gain or strength.'],
+ ['kb','Personal Training 1\u2011on\u20111','Personalized programs for fat loss, muscle gain or strength.'],
  ['andlift','Functional Bodybuilding','Aesthetics and function together: hypertrophy built on healthy movement patterns.'],
  ['hyroxrope','Conditioning & HYROX Prep','Metabolic conditioning and preparation for fitness racing.'],
  ['pose','Mobility & Rehab','Mobility, flexibility and post-injury recovery, safe for all ages.']
@@ -335,7 +337,7 @@ const ach=[
  ['kbcomp','','Medal','MDW Asia Open Kettlebell & Mace','Asia Open Championship'],
  ['andmine','','Medal','MDW Andmine Competition','2026'],
  ['hyrox','','Finisher','HYROX Jakarta','Finish time 1:18'],
- ['kbfriends','','Team','Kettlebell Competition','With the Paradigm team']
+ ['kbteam','','Team','Kettlebell Competition','With the Paradigm team']
 ];
 document.getElementById('ach').innerHTML=ach.map(a=>`<figure class="rv ${a[1]}"><img src="${a[0]}.jpg" alt="${a[3]}" loading="lazy"><figcaption><b>${a[2]}</b><h3>${a[3]}</h3><span>${a[4]}</span></figcaption></figure>`).join('');
 
